@@ -1,0 +1,28 @@
+{
+  "name": "distributed-job-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,worker,web -c blue,magenta,green \"npm run dev --workspace=@scheduler/api\" \"npm run dev --workspace=@scheduler/worker\" \"npm run dev --workspace=@scheduler/web\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace=@scheduler/api",
+    "db:seed": "npm run db:seed --workspace=@scheduler/api",
+    "start:api": "npm run start --workspace=@scheduler/api",
+    "start:worker": "npm run start --workspace=@scheduler/worker",
+    "start:web": "npm run preview --workspace=@scheduler/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
